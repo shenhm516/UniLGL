@@ -33,15 +33,15 @@ cd patchwork-plusplus #Patchwork++ can be placed in any directory you prefer.
 make pyinstall
 ```
 
-**3. Build C++ Dependence**
+**3. Build C++ Dependencies**
 ```
 sudo apt-get install libeigen3-dev libopenblas-dev liblapack-dev libtbb-dev
-cd utils & pip install -e . & cd ..
+cd utils && pip install -e . && cd ..
 ```
 
 **4. Dataset Preparation**
 
-You can download the dataset from [NTU Data Repository](https://researchdata.ntu.edu.sg/privateurl.xhtml?token=2497d95a-6d75-420a-9820-9bec90ffa61a). The folder layout is given as follows:
+You can download the dataset from the [NTU Data Repository](https://researchdata.ntu.edu.sg/privateurl.xhtml?token=2497d95a-6d75-420a-9820-9bec90ffa61a). The folder layout is given as follows:
 ```
 UniLGL-Data/
 ├── MCD/
@@ -67,11 +67,11 @@ If you only want to train UniLGL and evaluate it for place recognition (without 
 
 To generate a dataset from your own data, we provide an example script (```dataset/gen_bev.sh```) for generating datasets from ROS bags.
 
-Remark: You should set the path of dataset in ```train.py``` and ```eval.py``` before the training and evaluation.
+Remark: You should set the path of the dataset in ```train.py``` and ```eval.py``` before training and evaluation.
 
 **5. Train**
 
-Download the DINO pre-trained weights (```dino_deitsmall8_pretrain.pth```) from the [NTU Data Repository](https://researchdata.ntu.edu.sg/privateurl.xhtml?token=2497d95a-6d75-420a-9820-9bec90ffa61a) and place it in the ```pretrain/``` directory.
+Download the DINO pre-trained weights (```dino_deitsmall8_pretrain.pth```) from the [NTU Data Repository](https://researchdata.ntu.edu.sg/privateurl.xhtml?token=2497d95a-6d75-420a-9820-9bec90ffa61a) and place them in the ```pretrain/``` directory.
 ```
 mkdir pretrain
 ```
@@ -82,7 +82,7 @@ python train.py
 
 **6. Evaluation**
 
-If you prefer not to train the model, you can download our pre-trained weights (```checkpoint_epoch_19.pth.tar```) from the [NTU Data Repository](https://researchdata.ntu.edu.sg/privateurl.xhtml?token=2497d95a-6d75-420a-9820-9bec90ffa61a) and place it in the ```runs/UniLGL/``` directory.
+If you prefer not to train the model, you can download our pre-trained weights (```checkpoint_epoch_19.pth.tar```) from the [NTU Data Repository](https://researchdata.ntu.edu.sg/privateurl.xhtml?token=2497d95a-6d75-420a-9820-9bec90ffa61a) and place them in the ```runs/UniLGL/``` directory.
 ```
 mkdir -p runs/UniLGL
 ```
@@ -90,6 +90,22 @@ One-command evaluation:
 ```
 python eval.py
 ```
+## ROS Node
+We add a ROS wrapper to run UniLGL online as a loop closure detector. The ROS node depends on Open3D, which can be installed with:
+```
+pip install open3d
+```
+
+Run the ROS node:
+```
+python unilgl_ros.py _fov_lim:=true #_fov_lim:=false for panoramic LiDAR
+```
+In [CTE-MLO](https://github.com/shenhm516/CTE-MLO), we provide an example of a LiDAR-only SLAM system, whose [pose graph](https://github.com/shenhm516/CTE-MLO/blob/main/script/pgo/pgo.py) consumes the detected loops to correct the odometry drift.
+<div align="center">
+<img src="doc/MCDLoopMid70.png" alt="ntu_day_10, Livox Mid-70" width="49.5%" />
+<img src="doc/MCDLoopOS1-128.png" alt="ntu_day_10, Ouster OS1-128" width="49.5%" />
+</div>
+
 ## Applications
 UniLGL has been deployed on diverse platforms, including full-size trucks and agile MAVs, to enable high-precision localization and mapping as well as multi-MAV collaborative exploration in port and forest environments, demonstrating the applicability of UniLGL in industrial and field scenarios.
 <div align="center">
@@ -97,14 +113,11 @@ UniLGL has been deployed on diverse platforms, including full-size trucks and ag
 <img src="doc/Multi-MAV-GIF.gif"  width="49.5%" />
 </div>
 
-## ToDo
-We will open-source a complete LiDAR-only SLAM system by integrating UniLGL with [CTE-MLO](https://github.com/shenhm516/CTE-MLO), which will be merged into the CTE-MLO repository.
-
 ## Acknowledgments
 This project is developed based on [BEVPlace++](https://github.com/zjuluolun/BEVPlace2) and [DINO](https://github.com/facebookresearch/dino). Thanks for their excellent work!
 
 ## Additional Information
-Citation: If you find this work useful or interesting, please kindly give us a star ⭐; If our repository supports your academic projects, please cite our paper. Thank you!
+Citation: If you find this work useful or interesting, please kindly give us a star ⭐; if our repository supports your academic projects, please cite our paper. Thank you!
 
 ```bibtex
     @ARTICLE{11429541,
@@ -112,6 +125,6 @@ Citation: If you find this work useful or interesting, please kindly give us a s
     journal={IEEE Transactions on Robotics}, 
     title={UniLGL: Learning Uniform Place Recognition for FOV-limited/Panoramic LiDAR Global Localization}, 
     year={2026},
-    pages={1-20},
+    pages={1556-1576},
     doi={10.1109/TRO.2026.3672514}}
 ```
